@@ -1,0 +1,20 @@
+# YAML basics: the three building blocks you need for Kubernetes manifests.
+# Rule #1: indent with SPACES (2 per level). Tabs are NOT allowed in YAML.
+
+# 1. Key : value
+name: shivakumar
+
+# 2. List (each item starts with "- ")
+courses:
+  - Gen AI
+  - python
+  - GCP
+  - docker
+
+# 3. Object (a key that holds more key : value pairs)
+info:
+  name: shivakumar
+  age: 22
+  jobs:                 # a list inside an object
+    - teaching assistant
+    - AI Engineer
