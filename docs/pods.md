@@ -222,7 +222,7 @@ No resources found in nginx namespace.
 
 A pod created on its own (with `kubectl run` or `kind: Pod`) is **not** auto-healed. If it is deleted or its node dies, **nothing brings it back**. You also can't easily run 2 or 5 copies of it.
 
-That's what a **Deployment** is for. 👉
+That's what a **Deployment** is for: **deployments make the pods scalable** (and auto-heal them). 👉
 
 ---
 

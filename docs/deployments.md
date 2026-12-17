@@ -4,7 +4,7 @@
 
 ---
 
-**On this page:** [The problem](#the-problem) · [Replica controllers](#replica-controllers-replicaset--statefulset--deployment) · [Rolling updates](#-rolling-updates) · [The manifest](#the-deployment-manifest) · [Common mistakes](#-common-mistakes) · [Commands](#️-deployment-commands) · [Try it](#-try-it-yourself)
+**On this page:** [The problem](#the-problem) · [Deployments make pods scalable](#-deployments-make-pods-scalable) · [Replica controllers](#replica-controllers-replicaset--statefulset--deployment) · [Rolling updates](#-rolling-updates) · [The manifest](#the-deployment-manifest) · [Common mistakes](#-common-mistakes) · [Commands](#️-deployment-commands) · [Try it](#-try-it-yourself)
 
 **Hands-on file:** [`3-deployment/deployment.yml`](../3-deployment/deployment.yml) · **Needs:** the `nginx` namespace from [Namespaces](./namespaces.md)
 
@@ -17,6 +17,30 @@ On the [Pods](./pods.md) page we saw that a plain pod, once deleted, **stays del
 - 🔁 **Restart** containers that crash
 - ➕ Run **many copies** (horizontal scaling)
 - 🔄 **Update** the app without downtime
+
+---
+
+## 📈 Deployments Make Pods Scalable
+
+> 💡 **Key idea:** a plain pod is just **one** copy. A **Deployment makes the pods scalable**: you choose how many copies you want, and Kubernetes creates or removes pods to match.
+
+| | Plain Pod ([`2-pod/pod.yml`](../2-pod/pod.yml)) | Deployment ([`3-deployment/deployment.yml`](../3-deployment/deployment.yml)) |
+| :--- | :--- | :--- |
+| How many copies? | Always **1** | `replicas: N` (we use **2**) |
+| Need more? | Write and apply another pod file by hand | `kubectl scale ... --replicas=5` (one command) |
+| Need fewer? | Delete pods one by one | `kubectl scale ... --replicas=1` |
+| A pod dies? | Gone for good ❌ | Replaced automatically ✅ |
+| New image version? | Delete and recreate it yourself | Rolling update, no downtime ✅ |
+
+```
+ kubectl scale deployment/nginx-deployment -n nginx --replicas=5
+
+ replicas: 2   →   [pod] [pod]
+ replicas: 5   →   [pod] [pod] [pod] [pod] [pod]   ← 3 new pods created
+ replicas: 1   →   [pod]                           ← 4 pods removed
+```
+
+This is the **horizontal scaling** from the [Concepts page](../README.md#step-2-add-more-containers-horizontal-scaling), now done by Kubernetes instead of by hand. You try it in [Scale up and down](#-scale-up-and-down) below.
 
 ---
 
@@ -208,7 +232,7 @@ Keep this deployment running: the next page puts a **Service** in front of it.
 
 ## 🧠 Remember
 
-> **Deployment = "keep N copies of this pod running."** It auto-heals, scales and does **rolling updates** for you.
+> **Deployments make the pods scalable.** Deployment = "keep N copies of this pod running." It auto-heals, scales and does **rolling updates** for you.
 >
 > ReplicaSet = just the count. StatefulSet = numbered, stateful replicas. Deployment = ReplicaSet + rolling updates.
 >
